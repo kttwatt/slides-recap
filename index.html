@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Periop-recap-presentation</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&family=Sarabun:wght@400;600&display=swap">
+<style>
+*{margin:0} html,body{height:100%;background:#0F1A1E;overflow:hidden}
+body{font:32px/1.2 sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;display:none}
+#stage>section.on{display:flex}
+aside{display:none!important}
+#bar{position:fixed;right:16px;bottom:12px;font:14px sans-serif;color:#9FB3AE;opacity:.0;transition:opacity .3s}
+body:hover #bar{opacity:.8}
+section {
+  padding: 128px;
+  background: #F6FAF8;
+  color: #17312C;
+  font-family: 'Sarabun', Tahoma, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+section.alt { background: #E7F2EE; }
+section.dark { background: #123B34; color: #F3F8F6; }
+
+h1, h2, h3 { font-family: 'Kanit', Tahoma, sans-serif; margin: 0; }
+h1 { font-size: 88px; font-weight: 600; line-height: 1.15; }
+h2 { font-size: 64px; font-weight: 600; line-height: 1.15; color: #123B34; }
+h3 { font-size: 36px; font-weight: 500; line-height: 1.25; color: #123B34; }
+p { font-size: 30px; line-height: 1.5; margin: 0; color: #43575A; }
+.dark h1, .dark h2, .dark h3 { color: #F3F8F6; }
+.dark p { color: #C5DDD7; }
+
+.eyebrow { font-family: 'Kanit', Tahoma, sans-serif; font-size: 26px; font-weight: 500; color: #14694A; letter-spacing: 0.04em; margin-bottom: 20px; }
+.dark .eyebrow { color: #FFC85A; }
+.lede { font-size: 32px; margin-top: 28px; max-width: 1500px; }
+
+/* cover */
+.cover-course { font-size: 36px; color: #C5DDD7; margin-top: 32px; line-height: 1.45; }
+.cover-by { position: absolute; left: 128px; bottom: 120px; width: 1400px; }
+.cover-by .name { font-family: 'Kanit', Tahoma, sans-serif; font-size: 40px; color: #F3F8F6; font-weight: 500; }
+.cover-by .post { font-size: 28px; color: #C5DDD7; }
+.cover-bar { position: absolute; left: 128px; top: 104px; width: 120px; height: 10px; background: #FFC85A; }
+
+/* big numbers */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 72px; }
+.stat { background: #FFFFFF; border-top: 8px solid #14694A; border-radius: 16px; padding: 40px 36px; }
+.stat .num { font-family: 'Kanit', Tahoma, sans-serif; font-size: 96px; font-weight: 600; line-height: 1; color: #14694A; }
+.stat .unit { font-size: 32px; font-weight: 600; color: #123B34; margin-top: 12px; }
+.stat .note { font-size: 26px; margin-top: 12px; }
+
+/* cards */
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 56px; }
+.card { background: #FFFFFF; border-radius: 16px; padding: 36px 40px; border-left: 8px solid #14694A; }
+.card .tag { font-family: 'Kanit', Tahoma, sans-serif; font-size: 24px; font-weight: 500; color: #8A4B0E; margin-bottom: 8px; }
+.card p.body { font-size: 28px; margin-top: 10px; }
+
+/* split with image */
+.split { display: flex; gap: 72px; align-items: center; flex: 1; }
+.split .text { flex: 1; }
+.split img { width: 640px; height: 720px; object-fit: cover; border-radius: 20px; }
+.points { display: flex; flex-direction: column; gap: 22px; margin-top: 40px; }
+.point { display: flex; gap: 24px; align-items: baseline; }
+.point .k { font-family: 'Kanit', Tahoma, sans-serif; font-size: 32px; font-weight: 600; color: #14694A; min-width: 190px; }
+.point .v { font-size: 30px; color: #43575A; }
+
+/* plan rows */
+.plan { display: flex; flex-direction: column; gap: 24px; margin-top: 48px; }
+.row { display: flex; gap: 36px; align-items: center; background: #FFFFFF; border-radius: 16px; padding: 22px 40px; }
+.row .n { font-family: 'Kanit', Tahoma, sans-serif; font-size: 64px; font-weight: 600; color: #14694A; width: 70px; }
+.row .t { flex: 1; }
+.row p { font-size: 28px; margin-top: 6px; }
+.ask { margin-top: 32px; background: #FFC85A; border-radius: 16px; padding: 26px 40px; }
+.ask p { color: #3A2405; font-size: 30px; }
+
+/* motion */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+.stat, .card, .row, .point, .ask { animation: rise 0.5s ease-out both; }
+.stat:nth-child(2), .card:nth-child(2), .row:nth-child(2), .point:nth-child(2) { animation-delay: 0.12s; }
+.stat:nth-child(3), .card:nth-child(3), .row:nth-child(3), .point:nth-child(3) { animation-delay: 0.24s; }
+.stat:nth-child(4), .card:nth-child(4), .point:nth-child(4) { animation-delay: 0.36s; }
+.ask { animation-delay: 0.45s; }
+
+/* RCA gates */
+.gates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 56px; }
+.gate { background: #E7F2EE; border-radius: 16px; padding: 36px 40px; border-top: 8px solid #14694A; animation: rise 0.5s ease-out both; }
+.gate:nth-child(2) { animation-delay: 0.15s; }
+.gate:nth-child(3) { animation-delay: 0.3s; }
+.gate .step { font-family: 'Kanit', Tahoma, sans-serif; font-size: 24px; font-weight: 500; color: #8A4B0E; }
+.gate h3 { font-size: 40px; margin: 4px 0 8px; }
+.takeaway { margin-top: 48px; font-size: 30px; color: #17312C; border-left: 8px solid #FFC85A; padding-left: 28px; }
+
+/* closing */
+.thanks-q { font-size: 34px; color: #C5DDD7; margin-top: 32px; }
+
+/* hospital benefits */
+.benefit { display: grid; grid-template-columns: 1fr 1.35fr; gap: 32px; margin-top: 48px; align-items: start; }
+.benefit .card { animation: rise 0.5s ease-out both; }
+.benefit .card:nth-child(2) { animation-delay: 0.15s; }
+.benefit .card p.body { margin-top: 14px; }
+.ebp { margin: 20px 0 0; padding-left: 40px; font-size: 28px; line-height: 1.55; color: #17312C; }
+.ebp li::marker { color: #14694A; font-weight: 600; }
+
+/* overview: theory and practice paired in one card */
+.stats.three { grid-template-columns: 1.6fr 1fr 1fr; }
+.stat.pair { display: flex; flex-direction: column; padding: 0 40px; }
+.stat.pair .tier { display: flex; align-items: center; gap: 36px; padding: 32px 0; }
+.stat.pair .tier + .tier { border-top: 2px solid #D6E6E1; }
+.stat.pair .num { width: 130px; }
+.stat.pair .unit { margin-top: 0; }
+
+/* overview: formal ruled table */
+.ov-table { margin-top: 64px; border-top: 3px solid #123B34; border-bottom: 1px solid #B9CFC9; }
+.ov-row { display: grid; grid-template-columns: 300px 360px 1fr; align-items: center; padding: 52px 0; animation: fadein 0.6s ease-out both; }
+.ov-row + .ov-row { border-top: 1px solid #B9CFC9; animation-delay: 0.15s; }
+.ov-row h3 { font-size: 40px; font-weight: 500; }
+.ov-num { font-family: 'Kanit', Tahoma, sans-serif; font-size: 96px; font-weight: 600; line-height: 1; color: #14694A; }
+.ov-num span { font-size: 36px; font-weight: 500; color: #123B34; }
+.ov-date { font-size: 32px; font-weight: 600; color: #17312C; }
+.ov-detail p + p { margin-top: 6px; }
+.ov-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 72px; animation: fadein 0.6s ease-out 0.3s both; }
+.ov-fact { display: flex; gap: 28px; align-items: center; }
+.ov-small { font-family: 'Kanit', Tahoma, sans-serif; font-size: 72px; font-weight: 600; line-height: 1; color: #123B34; width: 70px; }
+.ov-label { font-family: 'Kanit', Tahoma, sans-serif; font-size: 32px; font-weight: 500; color: #123B34; }
+.ov-fact p + p, .ov-fact div p:last-child { font-size: 26px; }
+.ov-fact .ov-label { font-size: 32px; }
+@keyframes fadein { from { opacity: 0; } }
+
+/* overview: two columns like the one-page site */
+.ov .eyebrow { font-size: 38px; margin-bottom: 8px; }
+.ov h2 { font-size: 80px; }
+.out .eyebrow { font-size: 48px; line-height: 1.3; margin-bottom: 8px; }
+.tp { display: grid; grid-template-columns: 1.43fr 1fr; gap: 0; margin-top: 36px; align-items: stretch; }
+.tp-col { background: #FFFFFF; color: #17312C; padding: 0 0 40px; animation: fadein 0.6s ease-out both; }
+.tp-col.practice { background: #DDEBE6; animation-delay: 0.15s; }
+.tp-head { display: block; background: #14694A; padding: 24px 48px 22px; }
+.tp-col.practice .tp-head { background: #123B34; }
+.tp-head h3 { white-space: nowrap; font-size: 60px; font-weight: 600; line-height: 1.2; color: #FFFFFF; }
+.tp-head p { margin-top: 2px; font-size: 32px; color: #FFE0A0; }
+.tp-col ul { margin: 8px 16px 0 48px; padding: 0; list-style: none; }
+.tp-col li { position: relative; padding-left: 44px; font-size: 38px; line-height: 1.3; color: inherit; margin-top: 24px; white-space: nowrap; }
+.tp-col li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 14px; height: 14px; border-radius: 50%; background: #14694A; }
+.tp-col li b { color: inherit; }
+.tp-col .tp-sub { margin-top: 8px; padding-left: 132px; font-size: 32px; line-height: 1.4; color: #17312C; white-space: nowrap; }
+
+.card.minor { background: transparent; border: 2px dashed #A9C9C1; border-left: 8px solid #A9C9C1; }
+.card.minor h3, .card.minor p.body { color: #5E7470; }
+.card.minor .tag { color: #5E7470; }
+.out .cards { gap: 28px 32px; margin-top: 40px; }
+.out .card { padding: 32px 36px; }
+.out .card .tag { font-size: 32px; line-height: 1.3; margin-bottom: 4px; }
+.out .card h3 { font-size: 48px; line-height: 1.25; }
+.out .card p.body { font-size: 33px; line-height: 1.4; margin-top: 8px; }
+
+/* cover: scene from the e-book site */
+section.site-cover { background: #D6EEEA; }
+.sc-scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.sc-text { position: absolute; left: 80px; top: 36px; width: 1760px; text-align: center; }
+.sc-text h1 { font-size: 80px; line-height: 1.15; color: #12302D; }
+.sc-text p { font-family: 'Kanit', Tahoma, sans-serif; font-size: 46px; font-weight: 500; line-height: 1.2; color: #12302D; }
+.sc-text .sc-when { color: #0B6B61; margin-top: 8px; }
+.sc-text .sc-name { font-size: 60px; font-weight: 600; line-height: 1.15; margin-top: 14px; }
+.sc-text .sc-post { color: #5B716D; }
+
+/* closing: large QR code to keep on screen during questions */
+.end-text { position: absolute; left: 128px; top: 372px; width: 780px; }
+.end-text h1 { font-size: 144px; line-height: 1.2; }
+.end-text .end-scan { font-family: 'Kanit', Tahoma, sans-serif; font-size: 40px; font-weight: 500; color: #F3F8F6; margin-top: 48px; }
+.end-text .end-url { font-size: 32px; }
+.end-qr { box-sizing: border-box; position: absolute; left: 944px; top: 108px; width: 864px; height: 864px; padding: 32px; background: #FFFFFF; }
+.end-qr img { display: block; width: 800px; height: 800px; }
+
+/* RCA background: Swiss cheese model */
+#rca { position: relative; }
+#rca > :not(.rca-bg):not(.rca-cap):not(aside) { position: relative; }
+.rca-bg { position: absolute; left: 668px; bottom: 8px; width: 640px; height: auto; opacity: 0.6; }
+.rca-cap { position: absolute; left: 128px; bottom: 96px; margin: 0; font-size: 32px; line-height: 1.5; color: #3E5A54; }
+.rca-cap b { color: #A8442F; font-weight: 600; }
+
+/* Full-screen live C-arm model */
+#carm3d { position: relative; padding: 0; background: #1B2328; }
+.carm3d-bg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+.carm3d-tag { position: absolute; left: 96px; top: 80px; margin: 0; display: flex; align-items: center; gap: 16px; padding: 14px 32px; border-radius: 40px; background: #0F1A1E; color: #FFFFFF; font-family: 'Kanit', Tahoma, sans-serif; font-size: 34px; font-weight: 500; }
+.carm3d-dot { width: 22px; height: 22px; border-radius: 50%; background: #FF4B3A; animation: blink 1.2s ease-in-out infinite; }
+.carm3d-cap { position: absolute; left: 96px; bottom: 72px; margin: 0; font-size: 30px; color: #C9D6D2; }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+#radiation .eyebrow { font-size: 48px; font-weight: 600; line-height: 1.3; margin-bottom: 8px; }
+#radiation .split img { height: 600px; }
+#radiation h2 { white-space: nowrap; margin-bottom: 8px; }
+#radiation .split { flex: 0 0 auto; align-items: flex-start; margin-top: 48px; }
+#radiation .split { gap: 48px; }
+#radiation .split img { width: 760px; height: 600px; }
+#radiation .lede { font-size: 36px; line-height: 1.45; color: #17312C; }
+#radiation .lede b { color: #14694A; }
+#radiation .points { gap: 16px; margin-top: 36px; }
+#radiation .point { background: #FFFFFF; border-left: 8px solid #14694A; border-radius: 14px; padding: 16px 20px; gap: 16px; align-items: center; box-shadow: 0 2px 8px rgba(18, 59, 52, 0.08); }
+#radiation .point .k { font-size: 36px; min-width: 196px; }
+#radiation .point .v { font-size: 34px; color: #17312C; }
+#cqi .eyebrow { font-size: 60px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
+#cqi h2 { font-size: 76px; }
+/* CQI: photo + PDCA wheel + rounds */
+#cqi .cqi-head { align-self: flex-start; width: fit-content; background: #FFFFFF; border-left: 12px solid #14694A; border-radius: 20px; padding: 14px 40px 18px; box-shadow: 0 6px 18px rgba(18, 59, 52, 0.12); }
+#cqi .cqi-head h2 { margin-bottom: 4px; }
+#cqi .lede { font-size: 40px; color: #17312C; margin: 0; }
+#cqi .cqi-row { display: flex; gap: 36px; align-items: center; margin-top: 16px; }
+#cqi .cqi-photo { width: 420px; height: 480px; object-fit: cover; border-radius: 20px; flex-shrink: 0; }
+#cqi .pdca { position: relative; width: 480px; height: 480px; flex-shrink: 0; }
+#cqi .pdca-wheel { position: absolute; left: 0; top: 0; width: 480px; height: 480px; }
+#cqi .pdca-k { position: absolute; width: 134px; margin: 0; text-align: center; font-family: 'Kanit', Tahoma, sans-serif; font-size: 28px; font-weight: 600; line-height: 1.1; color: #FFFFFF; }
+#cqi .pdca-k b { display: block; font-size: 72px; font-weight: 700; line-height: 1; }
+#cqi .pk-p { left: 63px; top: 80px; }
+#cqi .pk-d { left: 284px; top: 80px; }
+#cqi .pk-c { left: 284px; top: 300px; color: #1F3A4D; }
+#cqi .pk-a { left: 63px; top: 300px; color: #1F3A4D; }
+#cqi .points { flex: 1; margin-top: 0; gap: 14px; }
+#cqi .point { flex-direction: column; gap: 2px; align-items: flex-start; background: #FFFFFF; border-left: 10px solid #14694A; border-radius: 16px; padding: 10px 24px 12px; box-shadow: 0 4px 14px rgba(18, 59, 52, 0.10); }
+#cqi .point .k { min-width: 0; font-size: 38px; line-height: 1.25; }
+#cqi .point .v { font-size: 32px; line-height: 1.3; color: #17312C; }
+#benefits .card h3 { font-family: 'Kanit', Tahoma, sans-serif; font-size: 52px; font-weight: 600; line-height: 1.2; color: #14694A; }
+#benefits .card .tag { font-size: 28px; }
+#benefits .card p.body { font-size: 36px; line-height: 1.4; color: #17312C; }
+#benefits .ebp { font-size: 36px; line-height: 1.45; }
+#benefits .eyebrow { font-size: 56px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
+#benefits .benefit { grid-template-columns: 1.35fr 1fr; margin-top: 32px; }
+#benefits .card { padding: 28px 40px; }
+#benefits .ebp { margin-top: 12px; }
+/* Full-screen Hip B(Lock) 3D model */
+#hipmodel { position: relative; padding: 0; background: #C9D0D6; }
+.hipmodel-bg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+.hipmodel-tag { position: absolute; left: 96px; top: 80px; margin: 0; padding: 14px 32px; border-radius: 40px; background: #0F1A1E; color: #FFFFFF; font-family: 'Kanit', Tahoma, sans-serif; font-size: 34px; font-weight: 500; }
+.hipmodel-cap { position: absolute; left: 96px; bottom: 72px; margin: 0; padding: 14px 32px; border-radius: 40px; background: rgba(15, 26, 30, 0.82); color: #FFFFFF; font-size: 34px; }
+/* Plan: larger text for the hall */
+#plan .eyebrow { font-size: 56px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
+#plan .plan { gap: 18px; margin-top: 28px; }
+#plan .row { padding: 20px 44px; border-left: 10px solid #14694A; box-shadow: 0 4px 14px rgba(18, 59, 52, 0.10); }
+#plan .row .n { font-size: 88px; width: 80px; }
+#plan .row h3 { font-family: 'Kanit', Tahoma, sans-serif; font-size: 48px; font-weight: 600; color: #14694A; }
+#plan .row p { font-size: 36px; color: #17312C; }
+#benefits .benefit { grid-template-rows: auto auto; row-gap: 24px; }
+#benefits .benefit .card:first-child { grid-row: 1 / span 2; align-self: stretch; }
+#benefits .benefit .card:nth-child(3) { animation-delay: 0.3s; }
+#benefits .benefit .card:not(:first-child) p.body { font-size: 32px; margin-top: 8px; }
+#benefits .benefit .card:not(:first-child) h3 { font-size: 46px; }
+#benefits .card p.body b { color: #14694A; font-weight: 600; }
+/* Proposal: larger text for the hall */
+#proposal .eyebrow { font-size: 56px; font-weight: 600; line-height: 1.25; margin-bottom: 4px; }
+#proposal .cards { margin-top: 48px; }
+#proposal .card { padding: 40px 48px; box-shadow: 0 4px 14px rgba(18, 59, 52, 0.10); }
+#proposal .card .tag { font-size: 30px; }
+#proposal .card h3 { font-family: 'Kanit', Tahoma, sans-serif; font-size: 52px; font-weight: 600; line-height: 1.2; color: #14694A; }
+#proposal .card p.body { font-size: 38px; line-height: 1.45; color: #17312C; margin-top: 16px; }
+
+</style></head><body>
+<div id="stage">
+<section id="cover" class="site-cover">
+<img class="sc-scene" src="img/cover-scene.webp" alt="ฉากลานพระราชบิดา ศิริราช พร้อมตัวละครกิตติวัฒน์ในชุดดำและในชุดเขียวผ่าตัด">
+<div class="sc-text">
+<h1>สรุปผลการฝึกอบรม</h1>
+<p class="sc-course">หลักสูตรการพยาบาลเฉพาะทาง สาขาการพยาบาลปริศัลยกรรม รุ่น 55</p>
+<p class="sc-when">มหาวิทยาลัยมหิดล<br>17 สิงหาคม – 4 ธันวาคม 2569</p>
+<p class="sc-name">นายกิตติวัฒน์ ผัดอาจ</p>
+<p class="sc-post">พยาบาลวิชาชีพชำนาญการ · กลุ่มงานการพยาบาลผู้ป่วยผ่าตัด โรงพยาบาลวานรนิวาส</p>
+</div>
+<aside>(ราว 15 วินาที) กราบเรียนท่านประธานและคณะกรรมการบริหาร กระผมนายกิตติวัฒน์ ผัดอาจ ขอรายงานผลการไปฝึกอบรมหลักสูตรการพยาบาลเฉพาะทาง สาขาการพยาบาลปริศัลยกรรม รุ่นที่ 55 ที่มหาวิทยาลัยมหิดล ใช้เวลาประมาณ 5 นาทีครับ</aside>
+</section>
+<section id="overview" class="ov">
+<p class="eyebrow">ภาพรวมการฝึกอบรม</p>
+<h2>16 สัปดาห์ ภาคทฤษฎีและฝึกภาคปฏิบัติ</h2>
+<div class="tp">
+<div class="tp-col theory">
+<div class="tp-head"><h3>ภาคทฤษฎี</h3><p>17 ส.ค. – 9 ต.ค. (8 สัปดาห์)</p></div>
+<ul>
+<li>นโยบายสุขภาพ ภาวะผู้นำ เศรษฐศาสตร์สุขภาพ</li>
+<li>ประเมินภาวะสุขภาพ ตรวจร่างกาย</li>
+<li>การพยาบาลตลอดระยะผ่าตัด และ ERAS</li>
+<li>การพยาบาลผ่าตัดสาขาต่าง ๆ</li>
+<li>คุณภาพการพยาบาล ความปลอดภัย และเทคโนโลยีผ่าตัด</li>
+</ul>
+</div>
+<div class="tp-col practice">
+<div class="tp-head"><h3>ภาคปฏิบัติ</h3><p>9 ต.ค. – 4 ธ.ค. (8 สัปดาห์)</p></div>
+<ul>
+<li>หน่วยผ่าตัดออร์โธปิดิกส์ รพ.ศิริราช</li>
+<li>ผ่าตัดสะโพก เข่า กระดูกสันหลัง</li>
+<li>ดูงาน 2 โรงพยาบาล</li>
+</ul>
+<p class="tp-sub">– โรงพยาบาลจุฬาภรณ์<br>– โรงพยาบาลศิริราชปิยมหาราชการุณย์</p>
+</div>
+</div>
+<aside>(ราว 30 วินาที) หลักสูตรใช้เวลา 16 สัปดาห์ แบ่งเป็นสองภาค ภาคทฤษฎี 8 สัปดาห์ เรียน 5 หมวด เริ่มจากนโยบายสุขภาพ ภาวะผู้นำ และเศรษฐศาสตร์สุขภาพ ซึ่งให้มุมมองด้านการบริหาร ต่อด้วยการประเมินภาวะสุขภาพและตรวจร่างกาย การพยาบาลตลอดระยะผ่าตัดรวมถึง ERAS การพยาบาลผ่าตัดสาขาต่าง ๆ และคุณภาพการพยาบาล ความปลอดภัย กับเทคโนโลยีที่ใช้ในการผ่าตัด ภาคปฏิบัติอีก 8 สัปดาห์ ลงฝึกจริงที่หน่วยผ่าตัดออร์โธปิดิกส์ โรงพยาบาลศิริราช ได้เข้าร่วมผ่าตัดข้อสะโพก ข้อเข่า และกระดูกสันหลัง และได้ไปดูงานห้องผ่าตัดอีก 2 โรงพยาบาล คือโรงพยาบาลจุฬาภรณ์ และโรงพยาบาลศิริราชปิยมหาราชการุณย์</aside>
+</section>
+<section id="outputs" class="alt out">
+<p class="eyebrow">สิ่งที่ได้จากการไปเรียน</p>
+<h2>4 ผลงานจากการฝึกอบรม</h2>
+<div class="cards">
+<div class="card"><p class="tag">การวิเคราะห์เชิงระบบ</p><h3>RCA: ระบุตัวผู้ป่วยให้ถูกคน</h3><p class="body">งานกลุ่ม 4 คน หาจุดอ่อนของระบบ ไม่หาคนผิด</p></div>
+<div class="card"><p class="tag">สัมมนาวิชาการ</p><h3>ความปลอดภัยทางรังสี<br>ของพยาบาลห้องผ่าตัด</h3><p class="body">วิธีป้องกันตัวเองและทีมขณะใช้เครื่อง C-arm</p></div>
+<div class="card"><p class="tag">นวัตกรรม CQI</p><h3>Hip B(Lock) Ultra Smooth</h3><p class="body">หมอนกางขาป้องกันข้อสะโพกเทียมหลุดหลังผ่าตัด</p></div>
+<div class="card minor"><p class="tag">กรณีศึกษา</p><h3>ผ่าตัดเชื่อมกระดูกสันหลัง<br>ด้วย O-arm นำวิถี</h3><p class="body">การดูแลผู้ป่วยโรคกระดูกพรุน</p></div>
+</div>
+<aside>(ราว 30 วินาที) สิ่งที่ได้จากการไปเรียนมี 4 ชิ้นหลัก คือ การวิเคราะห์สาเหตุรากเรื่องการระบุตัวผู้ป่วย สัมมนาเรื่องความปลอดภัยทางรังสี นวัตกรรมหมอน Hip B(Lock) และกรณีศึกษาการดูแลผู้ป่วยโรคกระดูกพรุน ที่ผ่าตัดกระดูกสันหลังโดยใช้ O-arm นำวิถี ขอเล่าสามเรื่องแรกที่เกี่ยวกับหน่วยงานเราโดยตรงครับ</aside>
+</section>
+<section id="rca">
+<img class="rca-bg" src="img/swiss-cheese.svg" alt="ภาพประกอบ Swiss cheese model: ชั้นป้องกันหลายชั้น ความผิดพลาดผ่านรูได้สามชั้นแต่ถูกหยุดที่ชั้นสุดท้าย">
+<p class="eyebrow">การวิเคราะห์สาเหตุราก (RCA)</p>
+<h2>ระบุตัวผู้ป่วยให้ถูกคน ด้วยการแก้ที่ระบบ</h2>
+<p class="lede">งานกลุ่ม 4 คน ถามว่าระบบเปิดช่องให้พลาดตรงไหน แทนการหาว่าใครผิด</p>
+<div class="gates">
+<div class="gate"><p class="step">จุดที่ 1</p><h3>รับผู้ป่วย</h3><p>ถามชื่อ และเทียบป้ายข้อมือ</p></div>
+<div class="gate"><p class="step">จุดที่ 2</p><h3>ก่อนเข้าห้อง</h3><p>เทียบกับเอกสาร และรายการผ่าตัด</p></div>
+<div class="gate"><p class="step">จุดที่ 3</p><h3>Time-Out</h3><p>ทั้งทีมหยุด ยืนยันพร้อมกัน</p></div>
+</div>
+<p class="takeaway"><b>บทเรียน:</b> Near miss มีค่า ถ้ารายงานแล้วนำมาวิเคราะห์ · ออกแบบขั้นตอนให้ทำถูกได้ง่าย ไม่พึ่งความจำของคน</p>
+<p class="rca-cap">เปรียบเหมือนแผ่นชีสหลายชั้น<br>แต่ละจุดตรวจคือหนึ่งชั้น<br>ถ้ารูของทุกชั้นตรงกัน<br><b>ความผิดพลาดก็จะถึงตัวผู้ป่วย</b></p>
+<aside>(ราว 40 วินาที) เรื่องแรก การวิเคราะห์สาเหตุรากเรื่องการระบุตัวผู้ป่วย กลุ่มเราดูว่าระบบเปิดช่องให้พลาดตรงไหน แทนที่จะหาคนผิด จุดที่ต้องยืนยันตัวผู้ป่วยมีสามจุด คือ ตอนรับผู้ป่วย ก่อนเข้าห้อง และ Time-Out เปรียบเหมือนแผ่นชีสหลายชั้นตามภาพ แต่ละจุดตรวจคือหนึ่งชั้น ถ้ารูของทุกชั้นตรงกัน ความผิดพลาดก็จะถึงตัวผู้ป่วย บทเรียนคือ near miss มีค่าถ้ารายงานและนำมาวิเคราะห์ และควรออกแบบขั้นตอนให้ทำถูกได้ง่าย</aside>
+</section>
+<section id="radiation" class="alt">
+<p class="eyebrow">สัมมนาวิชาการ</p>
+<h2>ความปลอดภัยทางรังสีของพยาบาลห้องผ่าตัด</h2>
+<div class="split">
+<div class="text">
+<p class="lede">พยาบาลอยู่ใกล้ทุกครั้งที่ใช้ C-arm<br><b>จึงต้องป้องกันตนเอง และดูแลเพื่อนร่วมทีมให้ถูกต้อง</b></p>
+<div class="points">
+<div class="point"><p class="k">เวลา</p><p class="v">ฉายรังสีให้สั้นที่สุด เท่าที่จำเป็น</p></div>
+<div class="point"><p class="k">ระยะห่าง</p><p class="v">อยู่ให้ห่างมากพอ และยืนฝั่งตัวรับภาพ</p></div>
+<div class="point"><p class="k">เครื่องกำบัง</p><p class="v">สวมเสื้อตะกั่วและปลอกคอทุกครั้ง</p></div>
+<div class="point"><p class="k">แผ่นวัดรังสี</p><p class="v">เฝ้าระวังค่ารังสีสะสม</p></div>
+</div>
+</div>
+<img src="img/carm-model.jpg" alt="โมเดลสามมิติของเครื่อง C-arm พร้อมป้ายชื่อส่วนประกอบ" style="object-fit:contain;background:#E7F2EE">
+</div>
+<aside>(ราว 35 วินาที) เรื่องที่สอง ความปลอดภัยทางรังสีของพยาบาลห้องผ่าตัด พยาบาลอยู่ใกล้ทุกครั้งที่ใช้ C-arm จึงต้องป้องกันตนเองและดูแลเพื่อนร่วมทีมให้ถูกต้อง หลักมีสี่ข้อ คือ ลดเวลา เพิ่มระยะห่าง คืออยู่ให้ห่างมากพอและยืนฝั่งตัวรับภาพ สวมเครื่องกำบัง และติดแผ่นวัดรังสีเพื่อเฝ้าระวังค่ารังสีสะสม หน้าถัดไปเป็นโมเดลสามมิติที่กลุ่มทำประกอบสัมมนา</aside>
+</section>
+<section id="carm3d" class="dark">
+<img class="carm3d-bg" src="img/carm3d.webp" alt="ภาพเคลื่อนไหวจากโมเดลสามมิติ เครื่อง C-arm หมุนรอบ ขณะยิงรังสี เห็นลำรังสีและรังสีกระเจิงรอบตัวผู้ป่วย">
+<p class="carm3d-tag"><span class="carm3d-dot"></span>LIVE · ยิงรังสี</p>
+<p class="carm3d-cap">โมเดลสามมิติ C-arm ประกอบสัมมนา</p>
+<aside>(ราว 15 วินาที) นี่คือโมเดลสามมิติที่ทำประกอบสัมมนา ขณะยิงรังสี จะเห็นลำรังสีผ่านตัวผู้ป่วย และรังสีกระเจิงออกรอบตัว ซึ่งพยาบาลที่ยืนใกล้เตียงได้รับด้วย จึงต้องถอยห่างและสวมเครื่องกำบังทุกครั้ง</aside>
+</section>
+<section id="cqi">
+<p class="eyebrow">นวัตกรรม CQI</p>
+<div class="cqi-head">
+<h2>Hip B(Lock) Ultra Smooth</h2>
+<p class="lede">หมอนกางขา ป้องกันข้อสะโพกเลื่อนหลุดหลังผ่าตัดข้อสะโพก</p>
+</div>
+<div class="cqi-row">
+<img class="cqi-photo" src="img/cqi-inuse.jpg" alt="ผู้ป่วยนอนหงายบนเตียง ใส่หมอน Hip B(Lock) สีเขียวระหว่างขา รัดด้วยสายสองเส้น">
+<div class="pdca">
+<img class="pdca-wheel" src="img/pdca-wheel.png" alt="วงล้อ PDCA ลูกศรโค้ง 4 ส่วน หมุนตามเข็มนาฬิกา">
+<p class="pdca-k pk-p"><b>P</b>วางแผน</p>
+<p class="pdca-k pk-d"><b>D</b>ดำเนินการ</p>
+<p class="pdca-k pk-c"><b>C</b>ตรวจสอบ</p>
+<p class="pdca-k pk-a"><b>A</b>ปรับปรุง</p>
+</div>
+<div class="points">
+<div class="point"><p class="k">รอบที่ 1</p><p class="v">ฟองน้ำนุ่มยุบตัว จึงเปลี่ยนเป็น ฟองน้ำความหนาแน่นสูง</p></div>
+<div class="point"><p class="k">รอบที่ 2</p><p class="v">ทดลองใช้จริงในห้องผ่าตัด 12 ต.ค. – 11 พ.ย. ปรับให้ใช้ได้ทั้งขาซ้ายและขวา</p></div>
+<div class="point"><p class="k">รอบที่ 3</p><p class="v">ทบทวนการใช้ถึงห้องพักฟื้น วางแผนขยายผลไปหอผู้ป่วย</p></div>
+</div>
+</div>
+<aside>(ราว 45 วินาที) เรื่องที่สาม นวัตกรรมหมอน Hip B(Lock) ใช้กางขาหลังผ่าตัดเปลี่ยนข้อสะโพก เพื่อป้องกันข้อเทียมหลุด ทำร่วมกับเพื่อนในกลุ่มตั้งแต่ออกแบบ ตัดโฟม เย็บปลอก จนทดลองใช้จริงในห้องผ่าตัด ปรับมาสามรอบ ได้หมอนสองชิ้นพร้อมสายรัด ใช้ได้ทั้งขาซ้ายและขวา บทเรียนสำคัญคือต้องลองใช้จริงแล้วปรับหลายรอบ</aside>
+</section>
+<section id="hipmodel">
+<img class="hipmodel-bg" src="img/hipmodel.webp" alt="ภาพเคลื่อนไหวจากโมเดลสามมิติ วางบล็อคล็อคขาและหมอนกางขาสีเขียวระหว่างขาผู้ป่วยที่นอนหงายบนเตียง แล้วรัดสายสีน้ำเงิน">
+<p class="hipmodel-tag">โมเดลสามมิติ · Hip B(Lock)</p>
+<aside>(ราว 10 วินาที) นี่คือโมเดลสามมิติของ Hip B(Lock) ตามขนาดจริง วางบล็อคล็อคขาใต้ขาข้างที่ผ่าตัด วางหมอนกางขาไว้ระหว่างขา แล้วรัดสายให้ขาอยู่ในท่ากางตลอดการเคลื่อนย้าย</aside>
+</section>
+<section id="benefits" class="alt">
+<p class="eyebrow">ประโยชน์ที่ได้รับ</p>
+<h2>ได้มากกว่าความรู้ทางคลินิก</h2>
+<div class="benefit">
+<div class="card"><p class="tag">ด้านที่ 1</p><h3>พัฒนาองค์กร<br>ด้วยหลักฐานเชิงประจักษ์ (EBP)</h3><p class="body">ได้ฝึกฝนครบกระบวนการ ผ่านงานจริง:<br>สัมมนาวิชาการ CQI และ RCA</p>
+<ol class="ebp"><li>ตั้งคำถามจากปัญหาหน้างาน</li><li>สืบค้นและประเมินหลักฐาน</li><li>แปลงเป็นแนวปฏิบัติ</li><li>นำไปใช้จริง</li><li>ประเมินผล แล้วปรับปรุง</li></ol></div>
+<div class="card"><p class="tag">ด้านที่ 2</p><h3>เครือข่ายวิชาชีพ</h3><p class="body">รู้จักอาจารย์ สถาบัน และเพื่อนพยาบาล<br>ต่างโรงพยาบาล ปรึกษาและแลกเปลี่ยน<br>แนวปฏิบัติได้ต่อเนื่อง</p></div>
+<div class="card"><p class="tag">ด้านที่ 3</p><h3>ใช้ AI กับงานสุขภาพ</h3><p class="body">การวิจัย การออกแบบสื่อ และงานคุณภาพ</p><p class="body"><b>ยึดหลัก Human in the loop</b><br>คนตรวจสอบและตัดสินใจเสมอ</p></div>
+</div>
+<aside>(ราว 50 วินาที) จากการไปเรียนครั้งนี้ โรงพยาบาลได้มากกว่าความรู้ทางคลินิกครับ ด้านแรกซึ่งเห็นผลชัดที่สุด คือได้ฝึกกระบวนการพัฒนาองค์กรโดยใช้หลักฐานเชิงประจักษ์ ตั้งแต่ตั้งคำถามจากปัญหาหน้างาน สืบค้นหลักฐาน แปลงเป็นแนวปฏิบัติ นำไปใช้ และประเมินผล ผ่านงานจริงทั้งสัมมนา CQI และ RCA ด้านที่สองคือเครือข่าย ได้รู้จักอาจารย์ สถาบัน และเพื่อนพยาบาลจากหลายโรงพยาบาล ซึ่งปรึกษาและแลกเปลี่ยนแนวปฏิบัติกันได้ต่อเนื่อง ด้านที่สามคือการใช้ AI กับงานสุขภาพ ทั้งการวิจัย การออกแบบสื่อ และงานคุณภาพ โดยยึดหลัก Human in the loop คือคนเป็นผู้ตรวจสอบและตัดสินใจเสมอ</aside>
+</section>
+<section id="plan" class="alt out">
+<p class="eyebrow">สิ่งที่คิดว่าจะกลับมาพัฒนา</p>
+<h2>สามเรื่องที่จะเริ่มในหน่วยงาน</h2>
+<div class="plan">
+<div class="row"><p class="n">1</p><div class="t"><h3>ความปลอดภัยทางรังสีของทีม</h3><p>แบ่งปันความปลอดภัยต่อรังสีให้ทีม: ยืนให้ห่าง สวมเครื่องกำบัง ติดแผ่นวัดรังสี</p></div></div>
+<div class="row"><p class="n">2</p><div class="t"><h3>การดูแลผู้ป่วยหลังผ่าตัดข้อสะโพก</h3><p>นำแนวคิดหมอนกางขา มาปรับใช้กับหน่วยงาน เพื่อป้องกันข้อสะโพกเลื่อนหลุดหลังผ่าตัด</p></div></div>
+<div class="row"><p class="n">3</p><div class="t"><h3>การระบุตัวผู้ป่วยผ่าตัดให้ถูกคน</h3><p>ทบทวนขั้นตอนด้วยวิธีคิดแบบ RCA มองที่ระบบ ไม่หาคนผิด<br>ส่งต่อข้อมูลทุกรูปแบบอย่างเหมาะสม โดยไม่ลดมาตรฐานวิชาชีพ</p></div></div>
+</div>
+<aside>(ราว 45 วินาที) สิ่งที่คิดว่าจะกลับมาพัฒนาในหน่วยงานมีสามเรื่อง หนึ่ง แบ่งปันความรู้เรื่องความปลอดภัยต่อรังสีให้ทั้งทีม ทั้งการยืนให้ห่าง การสวมเครื่องกำบัง และการติดแผ่นวัดรังสี สอง นำแนวคิดหมอนกางขามาปรับใช้กับหน่วยงาน เพื่อป้องกันข้อสะโพกเลื่อนหลุดหลังผ่าตัด และสาม ทบทวนขั้นตอนการระบุตัวผู้ป่วยผ่าตัดด้วยวิธีคิดแบบ RCA ที่มองระบบ ไม่หาคนผิด และส่งต่อข้อมูลทุกรูปแบบอย่างเหมาะสม โดยไม่ลดมาตรฐานวิชาชีพครับ</aside>
+</section>
+<section id="proposal">
+<p class="eyebrow">ข้อเสนอต่อโรงพยาบาล</p>
+<div class="cards">
+<div class="card"><h3>เพิ่มการสนับสนุน<br>การเรียนในภาพรวม</h3><p class="body">ถ้าโรงพยาบาลช่วยได้มากขึ้น จะมีคนตัดสินใจไปเรียนมากขึ้น</p></div>
+<div class="card"><h3>เลือกส่งคนที่เหมาะสม</h3><p class="body">ไม่จำเป็นต้องส่งทุกคน เลือกคนที่สนใจ และต้องการพัฒนาศักยภาพตนเอง เพื่อนำกลับมาพัฒนาองค์กร</p></div>
+</div>
+<aside>(ราว 30 วินาที) สุดท้ายขอเสนอสองเรื่องครับ หนึ่ง ขอให้เพิ่มการสนับสนุนการเรียนในภาพรวม เพราะถ้าโรงพยาบาลช่วยได้มากขึ้น จะทำให้มีคนตัดสินใจไปเรียนมากขึ้น สอง ไม่จำเป็นต้องส่งทุกคน ควรเลือกคนที่สนใจ และต้องการพัฒนาศักยภาพตนเอง เพื่อนำความรู้กลับมาพัฒนาองค์กร ให้คุ้มค่ากับการลงทุนของโรงพยาบาล</aside>
+</section>
+<section id="thanks" class="dark">
+<div class="end-text">
+<h1>Thank you</h1>
+<p class="end-scan">สแกนอ่านสรุปฉบับเต็ม</p>
+<p class="end-url">kttwatt.github.io/kittiwat-periop-recap</p>
+</div>
+<div class="end-qr"><img src="img/cover-qr.png" alt="QR code ไปยังสรุปฉบับเต็มที่ kttwatt.github.io/kittiwat-periop-recap"></div>
+<aside>(ราว 15 วินาที) ขอบพระคุณคณะกรรมการบริหารที่ให้โอกาสไปฝึกอบรมครั้งนี้ สรุปฉบับเต็มอ่านได้โดยสแกน QR code บนจอ ยินดีรับฟังข้อเสนอแนะและคำถามครับ</aside>
+</section>
+</div>
+<div id="bar"><span id="n"></span> · ← → เลื่อนหน้า · F เต็มจอ</div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')],st=document.getElementById('stage');
+let i=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.replace('#slide-',''))||1)-1));
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`scale(${k}) translate(-50%,-50%)`;}
+function go(j){i=Math.max(0,Math.min(S.length-1,j));S.forEach((s,k)=>s.classList.toggle('on',k===i));history.replaceState(null,'','#slide-'+(i+1));document.getElementById('n').textContent=(i+1)+' / '+S.length;}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(i+1)}else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
+addEventListener('click',e=>{e.clientX<innerWidth/3?go(i-1):go(i+1)});
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX);addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)go(d<0?i+1:i-1);tx=null});
+fit();go(i);
+</script></body></html>
